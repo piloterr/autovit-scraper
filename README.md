@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Autovit Scraper API by Piloterr – scrape Autovit data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=autovit-scraper"><img src="images/banner.png" alt="Autovit Scraper API by Piloterr – scrape Autovit data as JSON" width="100%"></a>
 </p>
 
 # Autovit Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=autovit-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Autovit Scraper API** lets you extract public data from Autovit as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Autovit Ad API** — Read one Autovit car in Romania, including price, year, mileage, description, photos, and seller.
-- **Autovit Search API** — Search Autovit cars in Romania by make or listing URL, with price, year, mileage, and location.
+- **Autovit Ad API** — Read one car ad from Autovit.ro by its URL: price, year, mileage, description, photos, attributes, place and seller.
+- **Autovit Search API** — Search used and new cars on Autovit.ro by make or listing URL and get price, year, mileage, fuel, location and seller as JSON.
 
 Use it for listing monitoring, price benchmarks, stock sourcing or market analytics on second-hand and vehicle marketplaces.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Autovit Ad API](#autovit-ad-api) | `/v2/autovit/ad` | 200 | Read one Autovit car in Romania, including price, year, mileage, description, photos, and seller. |
-| [Autovit Search API](#autovit-search-api) | `/v2/autovit/search` | 200 | Search Autovit cars in Romania by make or listing URL, with price, year, mileage, and location. |
+| [Autovit Ad API](#autovit-ad-api) | `/v2/autovit/ad` | 200 | Read one car ad from Autovit.ro by its URL |
+| [Autovit Search API](#autovit-search-api) | `/v2/autovit/search` | 200 | Search used and new cars on Autovit.ro by make or listing URL and get price, year, mileage, fuel, location and seller as JSON. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for listing monitoring, price benchmarks, stock sourcing or market analyt
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=autovit-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Autovit Ad API
 
-Read one Autovit car in Romania, including price, year, mileage, description, photos, and seller.
+Read one car ad from Autovit.ro by its URL: price, year, mileage, description, photos, attributes, place and seller.
 
 `GET | POST https://api.piloterr.com/v2/autovit/ad` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Read one Autovit car in Romania, including price, year, mileage, description, ph
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Autovit ad URL. |
+| `query` | string | ✅ | URL of one ad on autovit.ro, with /anunt/ in its path, such as a url value returned by Autovit Search. |
 
 ### Python example
 
@@ -183,35 +183,35 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `id` | string |  |
-| `url` | string |  |
-| `fuel` | string |  |
-| `make` | string |  |
-| `name` | string |  |
-| `year` | integer |  |
-| `image` | string |  |
-| `model` | string |  |
-| `price` | integer |  |
-| `images` | string[] |  |
-| `street` | string |  |
-| `currency` | string |  |
-| `latitude` | number |  |
-| `location` | string |  |
-| `longitude` | number |  |
-| `posted_at` | string |  |
-| `attributes[]` | object[] |  |
+| `id` | string | Autovit identifier of the ad. |
+| `url` | string | URL of the ad. |
+| `fuel` | string | Fuel type, in Romanian. |
+| `make` | string | Car make. |
+| `name` | string | Title of the ad. |
+| `year` | integer | Year of manufacture. |
+| `image` | string | URL of the first photo. |
+| `model` | string | Car model. |
+| `price` | integer | Asking price. |
+| `images` | string[] | URLs of all the photos. |
+| `street` | string | Street address given by the seller. |
+| `currency` | string | Currency code of the price, such as EUR or RON. |
+| `latitude` | number | Latitude of the seller location. |
+| `location` | string | City and region of the seller. |
+| `longitude` | number | Longitude of the seller location. |
+| `posted_at` | string | Creation date of the ad. |
+| `attributes[]` | object[] | Characteristics shown on the ad, each with a name and a value, in Romanian. |
 | `attributes[].name` | string |  |
 | `attributes[].value` | string |  |
-| `mileage_km` | integer |  |
-| `updated_at` | string |  |
-| `description` | string |  |
-| `seller_name` | string |  |
-| `seller_type` | string |  |
-| `price_display` | string |  |
+| `mileage_km` | integer | Mileage in kilometres. |
+| `updated_at` | string | Last update date reported by Autovit. |
+| `description` | string | Text of the ad written by the seller. |
+| `seller_name` | string | Name shown for the seller. |
+| `seller_type` | string | dealer or private. |
+| `price_display` | string | Price formatted with its currency. |
 
 ## Autovit Search API
 
-Search Autovit cars in Romania by make or listing URL, with price, year, mileage, and location.
+Search used and new cars on Autovit.ro by make or listing URL and get price, year, mileage, fuel, location and seller as JSON.
 
 `GET | POST https://api.piloterr.com/v2/autovit/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -219,7 +219,7 @@ Search Autovit cars in Romania by make or listing URL, with price, year, mileage
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Make keyword or an Autovit listing URL. |
+| `query` | string | ✅ | A make name, or the URL of a result page on autovit.ro. A URL is read as given, with its filters and page number. |
 
 ### Python example
 
@@ -232,7 +232,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/autovit/search",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "ford",
+        "query": "dacia",
     },
     timeout=120,
 )
@@ -274,7 +274,7 @@ type AutovitSearch = {
 };
 
 const params = new URLSearchParams({
-  "query": "ford",
+  "query": "dacia",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/autovit/search?${params}`, {
@@ -295,7 +295,7 @@ POST https://api.piloterr.com/v2/autovit/search
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "ford"}
+{"query": "dacia"}
 ```
 </details>
 
@@ -307,30 +307,48 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "id": "7056533782",
-      "url": "https://www.autovit.ro/autoturisme/anunt/ford-fiesta-ver-1-4-tdci-comfort-ID7HyuN0.html",
-      "fuel": "Diesel",
-      "make": "Ford",
-      "name": "Ford Fiesta 1.4 TDCI Comfort",
-      "year": 2008,
-      "image": "https://ireland.apollo.olxcdn.com/v1/files/1qaladd491eh3-AUTOVITRO/image;s=640x480",
-      "model": "Fiesta",
-      "price": 1490,
+      "id": "7060963333",
+      "url": "https://www.autovit.ro/autoturisme/anunt/dacia-spring-ver-expression-ID7HR57n.html",
+      "fuel": "Electric",
+      "make": "Dacia",
+      "name": "Dacia Spring Expression",
+      "year": 2023,
+      "image": "https://ireland.apollo.olxcdn.com/v1/files/hwz5tfxq66ju2-AUTOVITRO/image;s=640x480",
+      "model": "Spring",
+      "price": 8498,
       "currency": "EUR",
-      "location": "Bucuresti",
-      "posted_at": "2026-12-18",
-      "mileage_km": 100000,
+      "location": "Uricani, Iasi",
+      "posted_at": "2026-12-22",
+      "mileage_km": 108286,
       "seller_name": "example",
       "seller_type": "dealer",
-      "price_display": "1.490 €"
+      "price_display": "8.498 €"
+    },
+    {
+      "id": "7060997549",
+      "url": "https://www.autovit.ro/autoturisme/anunt/dacia-sandero-ver-0-9-tce-laureate-ID7HRe1f.html",
+      "fuel": "Benzina",
+      "make": "Dacia",
+      "name": "Dacia Sandero 0.9 TCe Laureate",
+      "year": 2019,
+      "image": "https://ireland.apollo.olxcdn.com/v1/files/6ketk7m6l36w1-AUTOVITRO/image;s=640x480",
+      "model": "Sandero",
+      "price": 6850,
+      "currency": "EUR",
+      "location": "Arad",
+      "posted_at": "2026-12-22",
+      "mileage_km": 35989,
+      "seller_name": "example",
+      "seller_type": "dealer",
+      "price_display": "6.850 €"
     }
   ],
   "pagination": {
-    "next": "https://www.autovit.ro/autoturisme?page=2",
+    "next": "https://www.autovit.ro/autoturisme/dacia?page=2",
     "page": 1,
     "per_page": 32,
-    "total_pages": 1495,
-    "total_results": 47821
+    "total_pages": 69,
+    "total_results": 2179
   }
 }
 ```
@@ -339,7 +357,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Listings of the page: id, name, url, price, price_display, currency, location, make, model, year, mileage_km, fuel, posted_at, image, seller_name and seller_typ |
 | `results[].id` | string |  |
 | `results[].url` | string |  |
 | `results[].fuel` | string |  |
@@ -356,7 +374,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].seller_name` | string |  |
 | `results[].seller_type` | string |  |
 | `results[].price_display` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page (listings returned), total_results, total_pages and next, the URL of the following page or null. |
 | `pagination.next` | string |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -390,7 +408,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Autovit plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Autovit plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=autovit-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -406,7 +424,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/autovit/ad` **200**, `/v2/autovit/search` **200**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/autovit/ad` **200**, `/v2/autovit/search` **200**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=autovit-scraper) for plans.
 
 ### What data does the Autovit API return?
 
@@ -434,31 +452,31 @@ Use Piloterr from your own language with a typed client:
 
 ## Related scrapers
 
+- [Agriaffaires Scraper API](https://github.com/piloterr/agriaffaires-scraper)
+- [AllKeyShop Scraper API](https://github.com/piloterr/allkeyshop-scraper)
+- [Amber Scraper API](https://github.com/piloterr/amberstudent-scraper)
 - [Aqar Scraper API](https://github.com/piloterr/aqar-scraper)
-- [Automobile.tn Scraper API](https://github.com/piloterr/automobiletn-scraper)
-- [Autoplius Scraper API](https://github.com/piloterr/autoplius-scraper)
-- [AutoScout24 Scraper API](https://github.com/piloterr/autoscout24-scraper)
-- [Autotalli Scraper API](https://github.com/piloterr/autotalli-scraper)
-- [Autotrader Scraper API](https://github.com/piloterr/autotrader-scraper)
+- [Arabam Scraper API](https://github.com/piloterr/arabam-scraper)
+- [Artnet Scraper API](https://github.com/piloterr/artnet-scraper)
 - [All Piloterr scrapers on GitHub](https://github.com/piloterr)
 
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=autovit-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=autovit-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=autovit-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=autovit-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Autovit is a trademark of its respective owner. This repository is not affiliated with or endorsed by Autovit. Examples are released under the MIT license.</sub>
